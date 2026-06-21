@@ -1,0 +1,23 @@
+# netlify.toml
+# Only needed if you deploy to Netlify instead of Vercel.
+# (Pick ONE platform -- you don't need both vercel.json and this file
+# in the same deployment, but having both doesn't break anything;
+# each platform only reads its own config file and ignores the other.)
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+# Client-side routing: send every non-asset, non-function request to
+# index.html so React Router can take over. Without this, refreshing
+# a route like /options directly would 404.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
